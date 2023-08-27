@@ -1,7 +1,3 @@
-# Table of Contents
-- [Diagram](#diagram)
-- [PersistentData](#persistentdata)
-
 # Diagram
 ```mermaid
 ---
