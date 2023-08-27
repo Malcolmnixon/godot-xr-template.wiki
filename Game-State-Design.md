@@ -17,6 +17,7 @@ classDiagram
     class Item~RefCounted~ {
         +ItemType item_type
         +String item_id
+        +bool dynamic
         +instantiate() ItemInstance
     }
 
