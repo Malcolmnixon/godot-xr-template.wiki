@@ -40,7 +40,7 @@ classDiagram
         +get_value(id, default = null) var
         +set_value(id, value)
         +clear_value(id)
-        +clear_all()
+        +clear_all(start = "")
         +load_file(name) bool
         +save_file(name, summary) bool
         +delete_file(name) bool
