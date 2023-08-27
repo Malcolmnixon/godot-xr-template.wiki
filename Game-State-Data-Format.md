@@ -1,5 +1,5 @@
 # PersistentData Dictionary
-The PersistentData serializes its Dictionary of ID/Value to the game-state files as JSON. 
+The [PersistentData](https://github.com/Malcolmnixon/godot-xr-template/wiki/Game-State-Design#persistentdata) serializes its Dictionary of ID/Value to the game-state files as JSON. 
 ```json
 {
     "rock_78754368143": { 
@@ -53,7 +53,6 @@ Items save their data in the PersistentData store as a Dictionary.
 | destroyed | If true the design-time item has been destroyed |
 | state | Optional additional state data |
 
-The Item objects 
 
 # Zone Items Data
 Zones persist an array of item_id strings for the items they contain.
