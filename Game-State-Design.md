@@ -1,1 +1,0 @@
-This section captures thoughts on a game state system 
