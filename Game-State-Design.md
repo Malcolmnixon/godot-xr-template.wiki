@@ -86,6 +86,9 @@ The developer creates a single `ItemDatabase` resource containing every `ItemTyp
 - When entering a scene where the player has dropped items
 
 
+# PersistentZone
+
+
 # ItemInstance
 
 
