@@ -84,3 +84,10 @@ The developer creates `ItemType` resource instances for every type of item in th
 # ItemDatabase
 The developer creates a single `ItemDatabase` resource containing every `ItemType` supported by the game. The `ItemDatabase` is used when creating items given their `type_id`. This occurs in the following situations:
 - When entering a scene where the player has dropped items
+
+
+# ItemInstance
+
+
+# Item
+
