@@ -1,20 +1,11 @@
-# WorldData
-The `WorldData` class supports persisting data by unique ID strings, and saving/loading the data to file.
-
-In order to support saving and loading to encrypted JSON files, all values must be basic variant data types or collections. Specifically resources and objects are not supported.
-
-Files are loaded and saved using the [FileAccess.open_encrypted_with_pass](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html#class-fileaccess-method-open-encrypted-with-pass) method. Two chunks of data are saved in the file:
-- Summary data serialized as a JSON pascal string
-- Full data serialized as a JSON pascal string
-
-Files are listed using the [DirAccess.get_files_at](https://docs.godotengine.org/en/stable/classes/class_diraccess.html#class-diraccess-method-get-files-at) method to list the files.
-
+# World Data
 ```mermaid
 ---
 Class Diagram
 ---
 classDiagram
     class WorldData{
+        +WorldData instance$
         -String _password
         -Dictionary~id|value~ _data
         +set_unique(base, value) String
@@ -30,6 +21,18 @@ classDiagram
         +list_saves() Array~String~
     }
 ```
+
+The `WorldData` class supports persisting data by unique ID strings, and saving/loading the data to file.
+
+It contains a static `instance` field which the application is expected to populate so that all objects in the world can access the current world data by simply accessing `WorldData.instance`.
+
+In order to support saving and loading to encrypted JSON files, all values must be basic variant data types or collections. Specifically resources and objects are not supported.
+
+Files are loaded and saved using the [FileAccess.open_encrypted_with_pass](https://docs.godotengine.org/en/stable/classes/class_fileaccess.html#class-fileaccess-method-open-encrypted-with-pass) method. Two chunks of data are saved in the file:
+- Summary data serialized as a JSON pascal string
+- Full data serialized as a JSON pascal string
+
+Files are listed using the [DirAccess.get_files_at](https://docs.godotengine.org/en/stable/classes/class_diraccess.html#class-diraccess-method-get-files-at) method to list the files.
 
 
 # Item Management
