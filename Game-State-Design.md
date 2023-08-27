@@ -5,9 +5,8 @@ Class Diagram
 ---
 classDiagram
     class ItemType~Resource~ {
-        +String name
+        +String type_id
         +String instance_scene
-        +instantiate() Node
     }
 
     class ItemDatabase~Resource~ {
@@ -15,9 +14,14 @@ classDiagram
         +get_type(name) ItemType
     }
 
-    class ItemInstance~Node~ {
+    class Item~RefCounted~ {
         +ItemType item_type
         +String item_id
+        +instantiate() ItemInstance
+    }
+
+    class ItemInstance~Node~ {
+        +Item item
         +_ready()
         +_exit_tree()
     }
@@ -47,10 +51,12 @@ classDiagram
     <<interface>> ItemInstance
 
     ItemDatabase --> "many" ItemType : Contains
-    ItemInstance ..> ItemType : Refers
+    Item ..> ItemType : Refers
+    ItemInstance ..> Item : Refers
     PersistentZone ..> ItemDatabase : Refers
     PersistentZone --> "many" ItemInstance : Contains
 ```
+
 
 # PersistentData
 The `PersistentData` singleton class is implemented using static functions and fields in order to simplify use.
@@ -64,3 +70,16 @@ Files are loaded and saved using the [FileAccess.open_encrypted_with_pass](https
 - Full data serialized as a JSON pascal string
 
 Files are listed using the [DirAccess.get_files_at](https://docs.godotengine.org/en/stable/classes/class_diraccess.html#class-diraccess-method-get-files-at) method to list the files, then the Summary data is read from the file.
+
+
+# ItemType
+The developer creates `ItemType` resource instances for every type of item in the game. The `ItemType` resource contains the following fields:
+| Name | Type | Description |
+| --- | --- | ----------- |
+| type_id | String | A unique identifier for the type (will be serialized to game data) |
+| instance_scene | String | A resource-path to the tscn file to create instances of the item in the zone |
+
+
+# ItemDatabase
+The developer creates a single `ItemDatabase` resource containing every `ItemType` supported by the game. The `ItemDatabase` is used when creating items given their `type_id`. This occurs in the following situations:
+- When entering a scene where the player has dropped items
