@@ -8,6 +8,7 @@ classDiagram
         +WorldData instance$
         -String _password
         -Dictionary~id|value~ _data
+        +_init(password)
         +set_unique(base, value) String
         +set_value(id, value)
         +get_value(id, default = null) var
